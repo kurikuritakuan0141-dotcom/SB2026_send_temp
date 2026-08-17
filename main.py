@@ -3,7 +3,7 @@ import subprocess
 import serial
 
 # Spresenseのポート（環境に合わせて /dev/ttyUSB0 などに変更）
-PORT = '/dev/ttyACM0'
+PORT = '/dev/ttyUSB0'
 BAUDRATE = 115200
 
 def get_cpu_temp():
