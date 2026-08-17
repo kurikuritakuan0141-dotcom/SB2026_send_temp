@@ -21,7 +21,7 @@ try:
         ser.write(payload.encode('utf-8'))
         print(f"📤 送信: {payload.strip()}")
         
-        time.sleep(2)  # 2秒おきに送信
+        time.sleep(2)  # 2秒おきに送信ん
 
 except serial.SerialException as e:
     print(f"❌ シリアルポートが開けません: {e}")
