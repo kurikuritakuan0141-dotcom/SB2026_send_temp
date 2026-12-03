@@ -33,8 +33,11 @@ try:
 except serial.SerialException as e:
     print(f"シリアルポートの初期化に失敗しました: {e}")
     print("温度のプリントのみ行います。")
-    print("温度取得開始")
-    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
-        CPUtemp = f.read().strip()
+    
+    while True:
+        print("温度取得開始")
+        now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
+            CPUtemp = f.read().strip()
         print("温度取得完了・"f"{now}, {CPUtemp}℃")
+        time.sleep(2)
