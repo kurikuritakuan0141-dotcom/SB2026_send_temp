@@ -21,7 +21,7 @@ except serial.SerialException as e:
             CPUtemp = f.read().strip()
         print("温度取得完了・"f"{now}, {CPUtemp}℃")
             
-        try:
+        if ser is not None:
             ser.write(CPUtemp.encode('utf-8'))
             print(f"送信: {CPUtemp}")
             print("送信まで待機")
@@ -30,7 +30,8 @@ except serial.SerialException as e:
                 response = ser.readline().decode('utf-8').strip()
                 print(f"受信: {response}")
             else:
-                   print("応答がありません")
-        except serial.SerialException as e:
-            print("送信に失敗しました")
-                
+                print("応答がありません")
+        else:
+            print("送信に失敗")
+            
+        time.sleep(2)
