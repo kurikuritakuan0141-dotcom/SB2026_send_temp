@@ -28,8 +28,9 @@ except serial.SerialException as e:
         
         try:
             append_to_csv(now,CPUtemp)
+            print("csv書き込み完了")
         except Exception as e:
-            print(f"書き込み失敗。原因:{e}")
+            print(f"書き込み失敗・原因:{e}")
             
         if ser is not None:
             ser.write(CPUtemp.encode('utf-8'))
