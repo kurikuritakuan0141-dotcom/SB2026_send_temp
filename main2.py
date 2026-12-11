@@ -1,10 +1,16 @@
 import time
 import datetime
 import serial
-
+import openpyxl
+import csv
 
 PORT = '/dev/ttyUSB0'
 BAUDRATE = 115200
+Sheet_Path = 'temp.csv'
+
+def append_to_csv(word_a, word_b):
+    with open(Sheet_Path, mode='a', encoding='utf-8-sig', newline='') as f:
+        csv.writer(f).writerow([word_a, word_b])
 
 try:
     ser = serial.Serial(PORT, BAUDRATE, timeout=1)
@@ -20,6 +26,11 @@ except serial.SerialException as e:
         with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
             CPUtemp = f.read().strip()
         print("温度取得完了・"f"{now}, {CPUtemp}℃")
+        
+        try:
+            append_to_csv(now,CPUtemp)
+        except Exception as e:
+            print(f"書き込み失敗。原因:{e}")
             
         if ser is not None:
             ser.write(CPUtemp.encode('utf-8'))
