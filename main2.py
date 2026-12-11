@@ -1,7 +1,6 @@
 import time
 import datetime
 import serial
-import openpyxl
 import csv
 
 PORT = '/dev/ttyUSB0'
